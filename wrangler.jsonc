@@ -13,6 +13,16 @@
       "bucket_name": "dump-tazer"
     }
   ],
+  // Uploads per client per minute (worker.js PUT). One client going flat out makes
+  // 864k writes a month, inside R2's 1M free ones. namespace_id is any number not
+  // used by another Worker on the account.
+  "ratelimits": [
+    {
+      "name": "UPLOAD_LIMIT",
+      "namespace_id": "4071",
+      "simple": { "limit": 20, "period": 60 }
+    }
+  ],
   "routes": [
     {
       "pattern": "dump.bihari.xyz/*",

@@ -3,7 +3,8 @@ import VideoBackground from './components/VideoBackground'
 
 // No scheme on purpose: keeps the commands short (curl/wget default to http).
 const UPLOAD_CMD = 'curl -T yourfile.txt dump.bihari.xyz'
-const DOWNLOAD_CMD = 'wget dump.bihari.xyz/files/filename.txt'
+// Example only: the upload prints the real link, with its own random id.
+const DOWNLOAD_CMD = 'wget dump.bihari.xyz/files/3f9c1e7b2a4d/file.txt'
 
 // navigator.clipboard is undefined outside secure contexts (e.g. plain http://),
 // so fall back to a hidden textarea + execCommand there.
